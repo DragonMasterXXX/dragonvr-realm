@@ -132,6 +132,158 @@ footer a:hover { color:#ff7a00; text-shadow:0 0 8px #ff7a00,0 0 12px #ff4500; }
     gap:0.4rem;
   }
 }
+
+
+/* DEVELOPMENT SCREEN */
+
+[hidden] {
+  display: none !important;
+}
+
+.development-main {
+  max-width: 1000px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 3rem auto 2rem;
+  padding: 0 1.5rem;
+  flex-grow: 1;
+}
+
+.development-screen {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: radial-gradient(
+    circle at center,
+    #321506 0%,
+    #170b06 65%,
+    #0b0a0f 100%
+  );
+  border: 2px solid #ff4700;
+  border-radius: 25px;
+  box-shadow: 0 0 15px #ff570088,
+              0 0 35px #ff350044;
+}
+
+.development-icon {
+  font-size: 4rem;
+  animation: flickerFire 2s infinite alternate;
+}
+
+.development-screen h1 {
+  font-family: 'Anton', sans-serif;
+  color: #ff4a00;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  text-shadow: 0 0 15px #ff4500;
+}
+
+.development-screen h2 {
+  color: #ff8a35;
+  font-family: 'Anton', sans-serif;
+}
+
+.development-screen p {
+  color: #f0d8b4;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 1rem auto;
+}
+
+.development-divider {
+  width: 130px;
+  height: 3px;
+  background: #ff4500;
+  box-shadow: 0 0 12px #ff4500;
+  margin: 1.5rem auto;
+  border-radius: 10px;
+}
+
+.development-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 1.5rem;
+  padding: 12px 22px;
+  border: 1px solid #ff5700;
+  border-radius: 30px;
+  color: #ff8a35;
+  font-size: .85rem;
+  font-weight: 700;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  background: #ff4500;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #ff4500;
+  animation: flickerFire 1.5s infinite alternate;
+}
+
+.development-screen .development-thanks {
+  color: #ffad75;
+}
+
+.development-fire {
+  font-size: 3rem;
+  margin-top: 2rem;
+}
+
+.development-screen h3 {
+  font-family: 'Anton', sans-serif;
+  color: #ff4500;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #ff4500;
+}
+
+/* OWNER LOGIN */
+
+.owner-lock {
+  display: block;
+  margin: 35px auto 0;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  opacity: .45;
+  cursor: pointer;
+  transition: opacity .3s, transform .3s;
+}
+
+.owner-lock:hover {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.owner-login {
+  max-width: 350px;
+  margin: 25px auto 0;
+  padding: 25px;
+  border: 1px solid #ff4700;
+  border-radius: 15px;
+  background: #160b06;
+  box-shadow: 0 0 20px #ff450044;
+}
+
+.owner-login input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 12px 0;
+  border: 1px solid #ff4500;
+  border-radius: 8px;
+  background: #0b0a0f;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.owner-login button {
+  margin-top: 10px;
+}
+
+#loginError {
+  color: #ff6347;
+  font-size: .85rem;
+}
 </style>
 </head>
 <body>
@@ -161,11 +313,81 @@ footer a:hover { color:#ff7a00; text-shadow:0 0 8px #ff7a00,0 0 12px #ff4500; }
 </div>
 </header>
 
-<main>
-<h1>🔥 Get Your DragonVR Firey Merch 🔥</h1>
-<section class="products" aria-label="Merchandise Products">
 
-<!-- MERCH PRODUCT CARDS RESTORED -->
+<!-- PUBLIC DEVELOPMENT SCREEN -->
+<main id="developmentScreen" class="development-main">
+  <section class="development-screen">
+
+    <div class="development-icon">🔥</div>
+
+    <h1>MERCHANDISE UNDER DEVELOPMENT</h1>
+
+    <div class="development-divider"></div>
+
+    <h2>We're Rebuilding the Store!</h2>
+
+    <p>
+      DragonVR's merchandise store is currently undergoing
+      development. We're working on bringing back your
+      favorite merch with a brand-new shopping experience.
+    </p>
+
+    <div class="development-status">
+      <span class="status-dot"></span>
+      STORE UNDER DEVELOPMENT
+    </div>
+
+    <p class="development-thanks">
+      Thanks for your patience, Dragon Members!
+    </p>
+
+    <div class="development-fire">🐉</div>
+    <h3>STAY FIRED UP!</h3>
+
+    <!-- OWNER LOGIN -->
+    <button class="owner-lock"
+      type="button"
+      onclick="toggleOwnerLogin()"
+      aria-label="Owner login"
+      title="Owner Login">🔒</button>
+
+    <form id="ownerLogin"
+      class="owner-login"
+      onsubmit="ownerSignIn(event)"
+      hidden>
+
+      <h2>OWNER ACCESS</h2>
+
+      <input id="ownerEmail"
+        type="email"
+        placeholder="Owner Email"
+        autocomplete="username"
+        required>
+
+      <input id="ownerPassword"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required>
+
+      <button type="submit" class="buy-btn">
+        LOGIN
+      </button>
+
+      <p id="loginError" role="alert"></p>
+    </form>
+
+  </section>
+</main>
+
+<!-- OWNER MAIN PAGE -->
+<main id="mainPage" hidden>
+
+  <h1>🔥 Get Your DragonVR Firey Merch 🔥</h1>
+
+  <section class="products" aria-label="Merchandise Products">
+
+    <!-- FUTURE MERCH PRODUCT CARDS GO HERE -->
 <article class="product-card" tabindex="0" aria-label="OfficialDragon1 T-Shirt for $24.99">
   <img src="https://mockup-api.teespring.com/v3/image/rYMqqGUdF_FwZUmy_Z590VTOFs4/800/800.jpg" alt="DragonVR T-Shirt" class="product-image" />
   <div class="product-info">
@@ -205,8 +427,15 @@ footer a:hover { color:#ff7a00; text-shadow:0 0 8px #ff7a00,0 0 12px #ff4500; }
     <a href="https://teespring.com/png-dragon-sticker" class="buy-btn" target="_blank" rel="noopener noreferrer">Buy Now</a>
   </div>
 </article>
+  </section>
 
-</section>
+  <div style="text-align:center;padding:20px;">
+    <button class="buy-btn" type="button"
+      onclick="ownerSignOut()">
+      LOG OUT
+    </button>
+  </div>
+
 </main>
 
 <footer>
@@ -216,6 +445,7 @@ Follow on YouTube:
 </footer>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 <script>
 // Firebase config
@@ -230,8 +460,12 @@ const firebaseConfig = {
   measurementId: "G-FLTP7DK55E"
 };
 firebase.initializeApp(firebaseConfig);
-document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+const auth = firebase.auth();
 const db = firebase.database();
+
+document.getElementById('currentYear').textContent =
+  new Date().getFullYear();
 
 // Show profile after 3 seconds
 const profileContainer = document.querySelector('.profile-container');
@@ -320,6 +554,76 @@ function triggerAntiPiracy() {
   window.location.href = "/anti-piracy.html"; 
 }
 </script>
-  
+
+<script>
+// ======================================
+// DRAGONVR OWNER LOGIN
+// ======================================
+
+// Replace this with your actual Firebase User UID.
+const OWNER_UID = "pbgOcQlr1XVyEjyhe8PgFH4iu103";
+
+// Open and close the login form.
+function toggleOwnerLogin() {
+  const login = document.getElementById('ownerLogin');
+  login.hidden = !login.hidden;
+}
+
+// Owner sign-in.
+async function ownerSignIn(event) {
+  event.preventDefault();
+
+  const email = document.getElementById('ownerEmail').value.trim();
+  const password = document.getElementById('ownerPassword').value;
+  const error = document.getElementById('loginError');
+
+  error.textContent = "Verifying credentials...";
+
+  try {
+    const credential = await auth.signInWithEmailAndPassword(
+      email,
+      password
+    );
+
+    if (credential.user.uid !== OWNER_UID) {
+      await auth.signOut();
+      error.textContent = "You are not authorized to access this page.";
+      return;
+    }
+
+    error.textContent = "";
+
+  } catch (err) {
+    console.error("Owner Login Error:", err);
+    error.textContent = "Login failed. Check your email and password.";
+  }
+}
+
+// Owner logout.
+async function ownerSignOut() {
+  try {
+    await auth.signOut();
+  } catch (err) {
+    console.error("Logout Error:", err);
+  }
+}
+
+// Automatically choose the correct screen.
+auth.onAuthStateChanged((user) => {
+  const developmentScreen =
+    document.getElementById('developmentScreen');
+
+  const mainPage =
+    document.getElementById('mainPage');
+
+  if (user && user.uid === OWNER_UID) {
+    developmentScreen.hidden = true;
+    mainPage.hidden = false;
+  } else {
+    developmentScreen.hidden = false;
+    mainPage.hidden = true;
+  }
+});
+</script>
 </body>
 </html>
